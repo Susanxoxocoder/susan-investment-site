@@ -1,0 +1,1 @@
+Deploy this folder to Netlify by dragging and dropping the folder contents into Netlify's 'New site from Git' or manual deploy.

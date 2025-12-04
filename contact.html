@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Susan Community Finance Development & Investment Management - Contact</title><link rel="stylesheet" href="styles.css"></head><body><header class="header"><h1>Susan Community Finance Development & Investment Management</h1></header>
+<div class="nav card">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="investments.html">Investments</a>
+  <a href="download.html">Downloads</a>
+  <a href="dashboard.html">Investor Dashboard</a>
+  <a href="legal.html">Legal</a>
+  <a href="contact.html">Contact</a>
+</div>
+<main class="container">
+  <section class="card"><h2>Contact Form</h2><form id="contactForm"><div class="form-row"><input type="text" name="name" placeholder="Your name"></div><div class="form-row"><input type="email" name="email" placeholder="Email address"></div><div class="form-row"><textarea name="message" rows="5" placeholder="Message"></textarea></div><button class="btn" type="submit">Send Message</button></form></section>
+</main><footer><p>© Susan Community Finance Development & Investment Management</p></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const formData = new FormData(form);
+    const payload = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      message: formData.get('message')
+    };
+    const res = await fetch('/.netlify/functions/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (res.ok) {
+      alert('Message sent! We will get back to you soon.');
+      form.reset();
+    } else {
+      alert('Error sending message: ' + (json.error || 'Unknown error'));
+    }
+  });
+});
+</script>
+</body></html>
